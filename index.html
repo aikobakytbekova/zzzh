@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>День рождения Сымбат</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 5%, rgba(255, 214, 232, 0.28), transparent 28%),
+        radial-gradient(circle at 85% 15%, rgba(181, 136, 255, 0.23), transparent 34%),
+        radial-gradient(circle at 50% 95%, rgba(255, 221, 180, 0.14), transparent 30%),
+        linear-gradient(145deg, #070609 0%, #161019 48%, #030303 100%);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      padding: 18px;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,0.55) 0 1px, transparent 1.5px),
+        radial-gradient(circle, rgba(255,215,229,0.45) 0 1px, transparent 1.5px);
+      background-size: 46px 46px, 78px 78px;
+      animation: sparkleMove 18s linear infinite;
+      opacity: 0.45;
+    }
+
+    @keyframes sparkleMove {
+      from { background-position: 0 0, 0 0; }
+      to { background-position: 120px 180px, -120px 160px; }
+    }
+
+    .phone-page {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    .glow {
+      position: fixed;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255, 188, 214, 0.18);
+      filter: blur(35px);
+      top: -70px;
+      right: -80px;
+      pointer-events: none;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 36px;
+      min-height: 620px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.62);
+      background: #111;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(0,0,0,0.02), rgba(0,0,0,0.18) 35%, rgba(0,0,0,0.92) 100%),
+        url("photo1.jpg"), url("photo1.jpeg"), url("photo1.png"), url("photo1.webp");
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.05);
+      animation: slowZoom 9s ease-in-out infinite alternate;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.18), transparent 28%, transparent 72%, rgba(255,215,229,0.16));
+      mix-blend-mode: screen;
+      opacity: 0.55;
+      z-index: 1;
+    }
+
+    @keyframes slowZoom {
+      from { transform: scale(1.03); }
+      to { transform: scale(1.1); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      min-height: 620px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+    }
+
+    .top-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .top-pill, .mini-pill {
+      padding: 9px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(16px);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.86);
+      white-space: nowrap;
+    }
+
+    .mini-pill {
+      color: #111;
+      background: rgba(255, 215, 229, 0.92);
+      border-color: rgba(255,255,255,0.45);
+      font-weight: 800;
+    }
+
+    .hero-text {
+      padding-top: 165px;
+    }
+
+    .subtitle {
+      font-family: Georgia, serif;
+      font-style: italic;
+      color: #ffd7e5;
+      font-size: 18px;
+      margin-bottom: 8px;
+      text-shadow: 0 8px 22px rgba(0,0,0,0.7);
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(58px, 18vw, 84px);
+      line-height: 0.84;
+      letter-spacing: -0.075em;
+      text-shadow: 0 16px 34px rgba(0,0,0,0.68);
+    }
+
+    .quote {
+      margin-top: 18px;
+      max-width: 315px;
+      color: rgba(255,255,255,0.76);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    .date-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .date-box {
+      width: 78px;
+      height: 78px;
+      border-radius: 26px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.13);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+
+    .date-box strong {
+      font-size: 34px;
+      line-height: 1;
+    }
+
+    .date-box span {
+      font-size: 11px;
+      color: #ffd7e5;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .date-info p:first-child {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .date-info p:last-child {
+      color: rgba(255,255,255,0.74);
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    .section {
+      margin-top: 16px;
+      padding: 20px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.085);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 18px 45px rgba(0,0,0,0.27);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section::before {
+      content: "";
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      right: -55px;
+      top: -55px;
+      border-radius: 50%;
+      background: rgba(255, 215, 229, 0.12);
+      filter: blur(5px);
+      pointer-events: none;
+    }
+
+    .section h2 {
+      font-size: 18px;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+      position: relative;
+    }
+
+    .wish {
+      font-size: 16px;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.84);
+      position: relative;
+    }
+
+    .highlight {
+      color: #ffd7e5;
+      font-weight: 800;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+      position: relative;
+    }
+
+    .info-card {
+      padding: 16px;
+      min-height: 115px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.14), rgba(255,255,255,0.05));
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
+    }
+
+    .info-card small {
+      display: block;
+      color: rgba(255,255,255,0.56);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.10em;
+      font-size: 10px;
+    }
+
+    .info-card b {
+      font-size: 17px;
+      line-height: 1.25;
+    }
+
+    .dress {
+      grid-column: 1 / -1;
+      background: linear-gradient(145deg, rgba(255, 215, 229, 0.18), rgba(255,255,255,0.05));
+    }
+
+    .timeline {
+      display: grid;
+      gap: 10px;
+      position: relative;
+    }
+
+    .time-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 22px;
+      background: rgba(0,0,0,0.24);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .time-item span {
+      width: 58px;
+      min-width: 58px;
+      color: #ffd7e5;
+      font-weight: 900;
+    }
+
+    .time-item p {
+      color: rgba(255,255,255,0.82);
+      line-height: 1.35;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+      position: relative;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 28px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.08);
+      box-shadow: 0 18px 38px rgba(0,0,0,0.25);
+    }
+
+    .gallery img:first-child {
+      grid-column: 1 / -1;
+      height: 330px;
+    }
+
+    .address-box {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 16px;
+      border-radius: 24px;
+      background: rgba(0,0,0,0.25);
+      border: 1px solid rgba(255,255,255,0.12);
+      position: relative;
+    }
+
+    .pin {
+      width: 42px;
+      height: 42px;
+      min-width: 42px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: #ffd7e5;
+      color: #111;
+      font-size: 21px;
+    }
+
+    .address-box p {
+      color: rgba(255,255,255,0.74);
+      line-height: 1.5;
+      margin-top: 3px;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+      position: relative;
+    }
+
+    .btn {
+      text-decoration: none;
+      color: #111;
+      background: #ffd7e5;
+      border-radius: 999px;
+      padding: 13px 14px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 14px;
+      box-shadow: 0 14px 34px rgba(255, 215, 229, 0.18);
+    }
+
+    .btn.secondary {
+      color: #fff;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: none;
+    }
+
+    .music-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    audio {
+      width: 100%;
+      filter: invert(1) opacity(0.9);
+      position: relative;
+    }
+
+    .rules {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      position: relative;
+    }
+
+    .rule {
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.78);
+      font-size: 13px;
+    }
+
+    .final-card {
+      margin-top: 16px;
+      padding: 24px 18px;
+      border-radius: 34px;
+      text-align: center;
+      background: linear-gradient(145deg, rgba(255,215,229,0.18), rgba(255,255,255,0.06));
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 18px 45px rgba(0,0,0,0.28);
+    }
+
+    .final-card .big {
+      font-family: Georgia, serif;
+      font-size: 34px;
+      letter-spacing: -0.04em;
+      margin-bottom: 8px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 24px 8px 8px;
+      color: rgba(255,255,255,0.62);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .sparkle {
+      color: #ffd7e5;
+    }
+
+    @media (max-width: 380px) {
+      body { padding: 10px; }
+      .hero, .hero-content { min-height: 570px; }
+      .hero-content { padding: 20px; }
+      .cards, .buttons { grid-template-columns: 1fr; }
+      .dress { grid-column: auto; }
+      .gallery img, .gallery img:first-child { height: 260px; grid-column: 1 / -1; }
+      .top-line { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow"></div>
+  <main class="phone-page">
+    <section class="hero">
+      <div class="hero-content">
+        <div class="top-line">
+          <div class="top-pill">Birthday Night</div>
+          <div class="mini-pill">Black Mood</div>
+        </div>
+
+        <div class="hero-text">
+          <p class="subtitle">С любовью приглашаю на мой день рождения</p>
+          <h1>Сымбат</h1>
+          <p class="quote">Один вечер, красивый образ, любимые люди, музыка и атмосфера, которую хочется запомнить.</p>
+
+          <div class="date-row">
+            <div class="date-box">
+              <div>
+                <strong>08</strong><br />
+                <span>мая</span>
+              </div>
+            </div>
+            <div class="date-info">
+              <p>Начало в 20:00</p>
+              <p>Стильный вечер, музыка и красивое настроение</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Пожелание именинницы</h2>
+      <p class="wish">
+        Для удобства гостей: праздник проходит в формате общего бюджета,  
+       ориентировочно- 
+        <span class="highlight">15–20k ₸</span>.
+      </p>
+
+      <div class="cards">
+        <div class="info-card">
+          <small>Дата</small>
+          <b>8 мая</b>
+        </div>
+        <div class="info-card">
+          <small>Время</small>
+          <b>20:00</b>
+        </div>
+        <div class="info-card dress">
+          <small>Дресс-код</small>
+          <b>Dress code: Разные вечерние образы, главное — элегантность и стиль ✦</b>
+        </div>
+      </div>
+
+      <div class="rules">
+        <div class="rule">✦ elegant</div>
+        <div class="rule">✦ feminine</div>
+        <div class="rule">✦ fashionable</div>
+        <div class="rule">✦ photo-ready</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>План вечера</h2>
+      <div class="timeline">
+        <div class="time-item"><span>20:00</span><p>Сбор гостей, первые фото и welcome-настроение</p></div>
+        <div class="time-item"><span>21:00</span><p>Поздравления, тёплые слова и праздничная атмосфера</p></div>
+        <div class="time-item"><span>22:00</span><p>Музыка, танцы, красивые кадры и вечер в стиле black mood</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Фото именинницы</h2>
+      <div class="gallery">
+        <img src="photo1.jpg" onerror="this.onerror=null;this.src='photo1.png';" alt="Сымбат" />
+        <img src="photo2.jpg" onerror="this.onerror=null;this.src='photo2.png';" alt="Сымбат" />
+        <img src="photo3.jpg" onerror="this.onerror=null;this.src='photo3.png';" alt="Сымбат" />
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Место проведения</h2>
+      <div class="address-box">
+        <div class="pin">⌖</div>
+        <div>
+          <b>Адрес</b>
+          <p>г. Шымкент, ул. Еримбетoва 185/3,Inizio</p>
+        </div>
+      </div>
+      <div class="buttons">
+        <a class="btn" href="https://2gis.kz/shymkent/geo/70000001030247426" target="_blank">Открыть карту</a>
+        <a class="btn secondary" href="tel:+77000000000">Позвонить</a>
+      </div>
+    </section>
+
+    <section class="section music-box">
+      <h2>Музыка вечера</h2>
+      <p class="wish">Нажмите play, чтобы почувствовать настроение приглашения.</p>
+      <audio controls>
+        <source src="muzzz.mp3" type="audio/mpeg" />
+        <source src="muzzz.m4a" type="audio/mp4" />
+        <source src="muzzz.wav" type="audio/wav" />
+        Ваш браузер не поддерживает аудио.
+      </audio>
+    </section>
+
+    <section class="final-card">
+      <div class="big">See you there</div>
+      <p class="wish">Приходи в красивом чёрном образе и с настроением праздновать. Этот вечер будет особенным.</p>
+    </section>
+
+    <footer class="footer">
+      <span class="sparkle">✦</span> Буду рада видеть тебя на моём празднике <span class="sparkle">✦</span><br />
+      С любовью, Сымбат
+    </footer>
+  </main>
+</body>
+</html>
